@@ -1,20 +1,23 @@
 # koreader-config
 
-A KOReader plugin that keeps fonts, settings, style tweaks and patches in a
-GitHub repository and pulls them onto any device running KOReader.
+This KOReader plugins keeps fonts, settings, style tweaks and patches in a
+Github repository to easily keep your KOReader devices in-sync between them.
 
-This is my configuration. Fork it to keep your own.
+I personally use them to sync my E-readers and my android devices so that
+they have the same fonts.
+
+This is my configuration. Fork it and change it to set your own changes :)
 
 ## Install
 
 1. Copy `plugins/configsync.koplugin` into the `plugins` folder of KOReader:
 
-   | Platform | Folder |
-   | --- | --- |
-   | Kobo | `.adds/koreader/plugins/` |
-   | Kindle | `koreader/plugins/` |
-   | PocketBook | `applications/koreader/plugins/` |
-   | Android | `/sdcard/koreader/plugins/` |
+| Platform   | Folder                           |
+| ---------- | -------------------------------- |
+| Kobo       | `.adds/koreader/plugins/`        |
+| Kindle     | `koreader/plugins/`              |
+| PocketBook | `applications/koreader/plugins/` |
+| Android    | `/sdcard/koreader/plugins/`      |
 
 2. Restart KOReader.
 3. Open **Tools > More tools > Config sync**.
@@ -28,14 +31,14 @@ The plugin updates itself the same way.
 2. Set `REPO` at the top of `plugins/configsync.koplugin/main.lua` to your fork.
 3. Add or remove files:
 
-   | Path | Contents |
-   | --- | --- |
-   | `settings.json` | KOReader settings to apply |
-   | `fonts/` | font files |
-   | `styletweaks/` | CSS style tweaks |
-   | `patches/` | user patches |
-   | `icons/` | custom icons |
-   | `plugins/` | other plugins |
+| Path            | Contents                   |
+| --------------- | -------------------------- |
+| `settings.json` | KOReader settings to apply |
+| `fonts/`        | font files                 |
+| `styletweaks/`  | CSS style tweaks           |
+| `patches/`      | user patches               |
+| `icons/`        | custom icons               |
+| `plugins/`      | other plugins              |
 
 4. Run `./build.sh` to update `manifest.txt`, then commit and push.
 5. Install the plugin from your fork.
@@ -66,7 +69,8 @@ Settings you do not list stay as they are.
 
 ## Included fonts
 
-[Libron](https://github.com/nicoverbruggen/libron),
-[Literata](https://github.com/googlefonts/literata) and
-[Lora](https://github.com/cyrealtype/Lora-Cyrillic), under the SIL Open Font
+- [Libron](https://github.com/nicoverbruggen/libron),
+- [Literata](https://github.com/googlefonts/literata) and
+- [Lora](https://github.com/cyrealtype/Lora-Cyrillic), under the SIL Open Font
+
 License. `./build.sh --fonts` downloads their latest versions.
