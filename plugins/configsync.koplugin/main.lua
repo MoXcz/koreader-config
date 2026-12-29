@@ -5,8 +5,10 @@ local BASE_URL = "https://raw.githubusercontent.com/" .. REPO .. "/main/"
 local ConfirmBox = require("ui/widget/confirmbox")
 local DataStorage = require("datastorage")
 local Device = require("device")
+local Dispatcher = require("dispatcher")
 local InfoMessage = require("ui/widget/infomessage")
 local JSON = require("json")
+local LuaSettings = require("luasettings")
 local NetworkMgr = require("ui/network/manager")
 local Trapper = require("ui/trapper")
 local UIManager = require("ui/uimanager")
@@ -81,25 +83,62 @@ local function restoreNumericKeys(value)
 	return result
 end
 
+-- Adds new to old without changing either. Lists are replaced as a whole.
+local function merge(old, new)
+	if type(old) ~= "table" or type(new) ~= "table" or next(new) == nil or old[1] ~= nil or new[1] ~= nil then
+		return new
+	end
+	local result = {}
+	for key, value in pairs(old) do
+		result[key] = value
+	end
+	for key, value in pairs(new) do
+		result[key] = merge(old[key], value)
+	end
+	return result
+end
+
+-- Returns how many values changed.
+local function apply(store, values)
+	local changed = 0
+	for key, value in pairs(values) do
+		local old = store:readSetting(key)
+		local merged = merge(old, value)
+		if not util.tableEquals({ old }, { merged }) then
+			store:saveSetting(key, merged)
+			changed = changed + 1
+		end
+	end
+	if changed > 0 then
+		store:flush()
+	end
+	return changed
+end
+
 local function applySettings()
-	local settings = JSON.decode(download("settings.json"))
-	local sections = { "all" }
+	local json = restoreNumericKeys(JSON.decode(download("settings.json")))
+	local wanted = json.all or {}
 	for name, isPlatform in pairs(PLATFORMS) do
 		if isPlatform(Device) then
-			table.insert(sections, name)
+			wanted = merge(wanted, json[name] or {})
 		end
 	end
-	local changed = 0
-	for _, section in ipairs(sections) do
-		for key, value in pairs(restoreNumericKeys(settings[section] or {})) do
-			if not util.tableEquals({ G_reader_settings:readSetting(key) }, { value }) then
-				G_reader_settings:saveSetting(key, value)
-				changed = changed + 1
+	local changed, main = 0, {}
+	for key, value in pairs(wanted) do
+		if key:match("^settings/.+%.lua$") then
+			if key:find("..", 1, true) then
+				error("Path not allowed: " .. key, 0)
 			end
+			local file = DataStorage:getFullDataDir() .. "/" .. key
+			-- Without the file, the plugin that owns it is not set up here.
+			if util.fileExists(file) then
+				changed = changed + apply(LuaSettings:open(file), value)
+			end
+		else
+			main[key] = value
 		end
 	end
-	G_reader_settings:flush()
-	return changed
+	return changed + apply(G_reader_settings, main)
 end
 
 local function sync()
@@ -127,7 +166,18 @@ local function sync()
 end
 
 function ConfigSync:init()
+	self:onDispatcherRegisterActions()
 	self.ui.menu:registerToMainMenu(self)
+end
+
+-- Makes it available to gestures, profiles and plugins with shortcuts.
+function ConfigSync:onDispatcherRegisterActions()
+	Dispatcher:registerAction("configsync", {
+		category = "none",
+		event = "ConfigSync",
+		title = "Config sync",
+		general = true,
+	})
 end
 
 function ConfigSync:addToMainMenu(menu_items)
@@ -135,12 +185,17 @@ function ConfigSync:addToMainMenu(menu_items)
 		text = "Config sync",
 		sorting_hint = "more_tools",
 		callback = function()
-			NetworkMgr:runWhenOnline(function()
-				self:closeBook()
-				self:run()
-			end)
+			self:onConfigSync()
 		end,
 	}
+end
+
+function ConfigSync:onConfigSync()
+	NetworkMgr:runWhenOnline(function()
+		self:closeBook()
+		self:run()
+	end)
+	return true
 end
 
 -- An open book saves its own copy of some settings when it closes, over the synced ones.

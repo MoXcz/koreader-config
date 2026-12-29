@@ -58,8 +58,29 @@ apply on top of it, on that platform only:
 }
 ```
 
-Settings you do not list stay as they are. A table such as `footer` is replaced
-as a whole, so list all of it.
+Settings you do not list stay as they are, also inside a table such as `footer`.
+Lists are replaced as a whole.
+
+### Settings of other plugins
+
+Many plugins keep their settings in their own file in `settings/`. Use its path
+as the key:
+
+```json
+{
+  "all": {
+    "settings/ZenOS/config.lua": { "search": { "substring": true } }
+  }
+}
+```
+
+Files that do not exist on the device are skipped. Never add files with logins or
+tokens: the repository needs to be public for the plugin to work as-is.
+
+## Shortcut
+
+**Config sync** is also an action for gestures, profiles and plugins that run
+KOReader actions, under **General**.
 
 ## Notes
 

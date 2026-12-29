@@ -36,6 +36,93 @@
       "footnote-inpage_epub": true,
       "footnote-inpage_fb2": true,
       "inpage_footnote_font-size_smaller": true
+    },
+    "settings/ZenOS/app_launcher.lua": {
+      "entries": [
+        {
+          "id": "grimmory_sync",
+          "type": "action",
+          "label": "Grimmory: Sync Now",
+          "label_auto": true,
+          "icon": "quick_sync",
+          "action": {
+            "grimmory_sync_foreground": true
+          }
+        },
+        {
+          "id": "grimmory_sync_book",
+          "type": "action",
+          "label": "Grimmory: Sync Open Book Now",
+          "label_auto": true,
+          "icon": "book_closed",
+          "action": {
+            "grimmory_sync_open_book_foreground": true
+          }
+        },
+        {
+          "id": "configsync",
+          "type": "action",
+          "label": "Config sync",
+          "label_auto": true,
+          "icon": "quick_cloud",
+          "action": {
+            "configsync": true
+          }
+        }
+      ]
+    },
+    "settings/ZenOS/config.lua": {
+      "browser_cover_badges": {
+        "badge_size": "compact"
+      },
+      "context_menu": {
+        "show_plugin_actions": true
+      },
+      "features": {
+        "zen_mode": false
+      },
+      "navbar": {
+        "active_tab_color": [51, 153, 255],
+        "show_tabs": {
+          "authors": false,
+          "continue": true,
+          "history": true,
+          "languages": true,
+          "series": false,
+          "stats": true
+        },
+        "tab_order": [
+          "books",
+          "authors",
+          "series",
+          "languages",
+          "home",
+          "continue",
+          "favorites"
+        ]
+      },
+      "quick_settings": {
+        "button_order": [
+          "wifi",
+          "night",
+          "rotate",
+          "zen",
+          "restart",
+          "sleep"
+        ],
+        "show_buttons": {
+          "zen": true
+        }
+      },
+      "search": {
+        "substring": true
+      },
+      "status_bar": {
+        "right_order": [
+          "wifi",
+          "battery"
+        ]
+      }
     }
   },
   "kobo": {
@@ -139,7 +226,61 @@
     "screensaver_message": "Time to Finish: %H",
     "screensaver_message_container": "banner",
     "screensaver_message_vertical_position": 0,
-    "screensaver_show_message": true
+    "screensaver_show_message": true,
+    "settings/ZenOS/app_launcher.lua": {
+      "entries": [
+        {
+          "id": "opds",
+          "type": "action",
+          "label": "OPDS Catalog",
+          "label_auto": true,
+          "icon": "book_closed",
+          "action": {
+            "opds_show_catalog": true
+          }
+        },
+        {
+          "id": "grimmory_sync",
+          "type": "action",
+          "label": "Grimmory: Sync Now",
+          "label_auto": true,
+          "icon": "quick_sync",
+          "action": {
+            "grimmory_sync_foreground": true
+          }
+        },
+        {
+          "id": "grimmory_sync_book",
+          "type": "action",
+          "label": "Grimmory: Sync Open Book Now",
+          "label_auto": true,
+          "icon": "book_closed",
+          "action": {
+            "grimmory_sync_open_book_foreground": true
+          }
+        },
+        {
+          "id": "configsync",
+          "type": "action",
+          "label": "Config sync",
+          "label_auto": true,
+          "icon": "quick_cloud",
+          "action": {
+            "configsync": true
+          }
+        }
+      ]
+    },
+    "settings/ZenOS/config.lua": {
+      "navbar": {
+        "show_tabs": {
+          "to_be_read": true
+        }
+      },
+      "reader_footer": {
+        "chapter_time_format": "full"
+      }
+    }
   },
   "android": {
     "android_ignore_volume_keys": true,
@@ -238,6 +379,40 @@
     "screensaver_show_message": false,
     "show_bottom_menu": false,
     "system_fonts": false,
-    "tap_to_follow_links": true
+    "tap_to_follow_links": true,
+    "settings/ZenOS/config.lua": {
+      "browser_page_count": {
+        "show_page_count": true
+      },
+      "context_menu": {
+        "show_archive": true
+      },
+      "dict_quick_lookup": {
+        "allow_unknown_items": true
+      },
+      "features": {
+        "custom_icons_enabled": true,
+        "reader_themes": true
+      },
+      "group_view": {
+        "include_new_in_tbr": true
+      },
+      "highlight_lookup": {
+        "allow_unknown_items": true
+      },
+      "navbar": {
+        "show_tabs": {
+          "search": false
+        }
+      },
+      "reader_footer": {
+        "chapter_time_format": "compact"
+      },
+      "reader_top_status_bar": {
+        "bottom_border_progress": true,
+        "show_bottom_border": true,
+        "show_chapter_marks": true
+      }
+    }
   }
 }
