@@ -1,0 +1,72 @@
+# koreader-config
+
+A KOReader plugin that keeps fonts, settings, style tweaks and patches in a
+GitHub repository and pulls them onto any device running KOReader.
+
+This is my configuration. Fork it to keep your own.
+
+## Install
+
+1. Copy `plugins/configsync.koplugin` into the `plugins` folder of KOReader:
+
+   | Platform | Folder |
+   | --- | --- |
+   | Kobo | `.adds/koreader/plugins/` |
+   | Kindle | `koreader/plugins/` |
+   | PocketBook | `applications/koreader/plugins/` |
+   | Android | `/sdcard/koreader/plugins/` |
+
+2. Restart KOReader.
+3. Open **Tools > More tools > Config sync**.
+
+It downloads the files that changed, applies the settings and offers to restart.
+The plugin updates itself the same way.
+
+## Use your own configuration
+
+1. Fork this repository and keep it public. The plugin reads the `main` branch.
+2. Set `REPO` at the top of `plugins/configsync.koplugin/main.lua` to your fork.
+3. Add or remove files:
+
+   | Path | Contents |
+   | --- | --- |
+   | `settings.json` | KOReader settings to apply |
+   | `fonts/` | font files |
+   | `styletweaks/` | CSS style tweaks |
+   | `patches/` | user patches |
+   | `icons/` | custom icons |
+   | `plugins/` | other plugins |
+
+4. Run `./build.sh` to update `manifest.txt`, then commit and push.
+5. Install the plugin from your fork.
+
+Repeat step 4 after every change.
+
+## Settings
+
+`settings.json` uses the same keys as KOReader's `settings.reader.lua`. `all`
+applies everywhere. `android`, `kindle`, `kobo`, `pocketbook` and `remarkable`
+apply on top of it, on that platform only:
+
+```json
+{
+  "all": { "cre_font": "Libron R" },
+  "kobo": { "copt_line_spacing": 110 }
+}
+```
+
+Settings you do not list stay as they are.
+
+## Notes
+
+- GitHub can take about 5 minutes to serve a new push.
+- Files removed from the repository stay on the device.
+- `cre_font` is the default for new books. Books you have already opened keep
+  their font.
+
+## Included fonts
+
+[Libron](https://github.com/nicoverbruggen/libron),
+[Literata](https://github.com/googlefonts/literata) and
+[Lora](https://github.com/cyrealtype/Lora-Cyrillic), under the SIL Open Font
+License. `./build.sh --fonts` downloads their latest versions.
