@@ -134,16 +134,23 @@ function ConfigSync:addToMainMenu(menu_items)
 	menu_items.configsync = {
 		text = "Config sync",
 		sorting_hint = "more_tools",
-		-- An open book saves its own copy of some settings when it closes.
-		enabled_func = function()
-			return not self.ui.document
-		end,
 		callback = function()
 			NetworkMgr:runWhenOnline(function()
+				self:closeBook()
 				self:run()
 			end)
 		end,
 	}
+end
+
+-- An open book saves its own copy of some settings when it closes, over the synced ones.
+function ConfigSync:closeBook()
+	if self.ui.document then
+		local file = self.ui.document.file
+		self.ui.menu:onTapCloseMenu()
+		self.ui:onClose()
+		self.ui:showFileManager(file)
+	end
 end
 
 function ConfigSync:run()

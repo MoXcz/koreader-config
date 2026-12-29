@@ -20,7 +20,7 @@ This is my configuration. Fork it and change it to set your own changes :)
 | Android    | `/sdcard/koreader/plugins/`      |
 
 2. Restart KOReader.
-3. In the file browser, open **Tools > More tools > Config sync**.
+3. Open **Tools > More tools > Config sync**. It closes the open book first.
 
 It downloads the files that changed, applies the settings and offers to restart.
 The plugin updates itself the same way.
