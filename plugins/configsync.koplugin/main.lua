@@ -69,6 +69,18 @@ local function write(file, content)
 	end
 end
 
+-- JSON keys are always strings, but some KOReader tables use numbers.
+local function restoreNumericKeys(value)
+	if type(value) ~= "table" then
+		return value
+	end
+	local result = {}
+	for key, item in pairs(value) do
+		result[tonumber(key) or key] = restoreNumericKeys(item)
+	end
+	return result
+end
+
 local function applySettings()
 	local settings = JSON.decode(download("settings.json"))
 	local sections = { "all" }
@@ -79,7 +91,7 @@ local function applySettings()
 	end
 	local changed = 0
 	for _, section in ipairs(sections) do
-		for key, value in pairs(settings[section] or {}) do
+		for key, value in pairs(restoreNumericKeys(settings[section] or {})) do
 			if not util.tableEquals({ G_reader_settings:readSetting(key) }, { value }) then
 				G_reader_settings:saveSetting(key, value)
 				changed = changed + 1
@@ -122,6 +134,10 @@ function ConfigSync:addToMainMenu(menu_items)
 	menu_items.configsync = {
 		text = "Config sync",
 		sorting_hint = "more_tools",
+		-- An open book saves its own copy of some settings when it closes.
+		enabled_func = function()
+			return not self.ui.document
+		end,
 		callback = function()
 			NetworkMgr:runWhenOnline(function()
 				self:run()
