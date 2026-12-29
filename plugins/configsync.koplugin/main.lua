@@ -212,6 +212,8 @@ function ConfigSync:run()
 	Trapper:wrap(function()
 		local ok, files, settings = pcall(sync)
 		Trapper:clear()
+		-- Only acts if this sync had to turn Wi-Fi on.
+		NetworkMgr:afterWifiAction()
 		if not ok then
 			UIManager:show(InfoMessage:new({ text = "Sync failed\n" .. tostring(files), icon = "notice-warning" }))
 		elseif files + settings == 0 then

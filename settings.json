@@ -127,7 +127,7 @@
   },
   "kobo": {
     "auto_suspend_timeout_seconds": 900,
-    "copt_embedded_fonts": 0,
+    "copt_embedded_fonts": 1,
     "copt_font_size": 15.5,
     "footer": {
       "align": "center",
@@ -279,12 +279,17 @@
       },
       "reader_footer": {
         "chapter_time_format": "full"
+      },
+      "features": {
+        "warmth_schedule": true
       }
-    }
+    },
+    "wifi_enable_action": "turn_on",
+    "wifi_disable_action": "turn_off"
   },
   "android": {
     "android_ignore_volume_keys": true,
-    "android_screen_timeout": -1,
+    "android_screen_timeout": 0,
     "copt_embedded_fonts": 1,
     "copt_font_size": 18,
     "footer": {
